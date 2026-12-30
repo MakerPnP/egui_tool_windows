@@ -69,8 +69,8 @@ impl eframe::App for MyApp {
 
                                 ui.weak(shared::LOREM_IPSUM);
 
-                                let tool_window_1_id = Id::new("table_tool_window_1");
-                                let tool_window_2_id = Id::new("table_tool_window_2");
+                                let tool_window_1_id = Id::unique("table_tool_window_1");
+                                let tool_window_2_id = Id::unique("table_tool_window_2");
                                 let all_actions = ToolWindows::new()
                                     .scrollable(self.scrollable)
                                     .windows(ui, |builder| {

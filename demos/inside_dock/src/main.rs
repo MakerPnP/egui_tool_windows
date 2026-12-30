@@ -126,7 +126,7 @@ impl TabKind {
                             .scrollable(*scrollable)
                             .windows(ui, |builder| {
                                 builder
-                                    .add_window(Id::new("table_tool_window_1").with(*salt))
+                                    .add_window(Id::unique("table_tool_window_1").with(*salt))
                                     .default_pos([50.0, 50.0])
                                     .default_size([400.0, 300.0])
                                     .show("Example table 1 (drag or collapse me)".to_string(), |ui| {
@@ -134,7 +134,7 @@ impl TabKind {
                                     });
 
                                 builder
-                                    .add_window(Id::new("controls_tool_window_1").with(*salt))
+                                    .add_window(Id::unique("controls_tool_window_1").with(*salt))
                                     .default_pos([100.0, 100.0])
                                     .default_size([400.0, 300.0])
                                     .show(
@@ -161,7 +161,7 @@ impl egui_dock::TabViewer for TabViewer {
     type Tab = Tab;
 
     fn id(&mut self, tab: &mut Self::Tab) -> Id {
-        Id::new(self.title(tab).text())
+        Id::unique(self.title(tab).text())
     }
 
     fn title(&mut self, tab: &mut Self::Tab) -> WidgetText {
@@ -169,7 +169,7 @@ impl egui_dock::TabViewer for TabViewer {
     }
 
     fn ui(&mut self, ui: &mut Ui, tab: &mut Self::Tab) {
-        ui.push_id(ui.id().with(tab.name), |ui| {
+        ui.push_id(ui.scope_id().with(tab.name), |ui| {
             tab.kind.ui(ui);
         });
     }

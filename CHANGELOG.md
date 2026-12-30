@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+- Add support for egui 0.37.0.
+
 ## 0.7.0
 
 - Add support for egui 0.36.0.

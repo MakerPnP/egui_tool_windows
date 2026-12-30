@@ -831,7 +831,9 @@ impl ToolWindows {
         collect_windows(&mut builder);
 
         let ctx = ui.ctx().clone();
-        let state_id = ui.id().with("__tool_windows_state");
+        let state_id = ui
+            .scope_id()
+            .with("__tool_windows_state");
         let mut state_persistence = ToolWindowsStatePersistence::load_or_default(&ctx, state_id);
 
         //

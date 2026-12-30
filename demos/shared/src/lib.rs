@@ -98,7 +98,7 @@ pub fn draw_table(ui: &mut egui::Ui, id_salt: impl Hash + Debug) {
 
     let row_height = 24.0;
 
-    let id = ui.id().with(id_salt);
+    let id = ui.scope_id().with(id_salt);
     TableBuilder::new(ui)
         .id_salt(id)
         .striped(true)
